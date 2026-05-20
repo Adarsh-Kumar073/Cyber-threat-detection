@@ -1,0 +1,36 @@
+# ── Web framework ─────────────────────────────────────────────────────────────
+fastapi>=0.111.0
+uvicorn[standard]>=0.29.0
+
+# ── Validation & settings ─────────────────────────────────────────────────────
+pydantic>=2.7.0
+pydantic-settings>=2.3.0
+
+# ── ML & numerics ─────────────────────────────────────────────────────────────
+scikit-learn>=1.4.0
+xgboost>=2.0.0
+imbalanced-learn>=0.12.0
+joblib>=1.4.0
+numpy>=1.26.0
+pandas>=2.2.0
+
+# ── HTTP client (useful for health checks / future integrations) ──────────────
+httpx>=0.27.0
+
+# ── Future: LLM / RAG ─────────────────────────────────────────────────────────
+# openai>=1.30.0
+# langchain>=0.2.0
+# langchain-openai>=0.1.0
+# faiss-cpu>=1.8.0
+# pinecone-client>=3.0.0
+
+# ── Future: Kafka streaming ───────────────────────────────────────────────────
+# aiokafka>=0.11.0
+
+# ── Future: Auth ─────────────────────────────────────────────────────────────
+# python-jose[cryptography]>=3.3.0
+# passlib[bcrypt]>=1.7.4
+# python-multipart>=0.0.9
+
+# ── Future: Rate limiting ─────────────────────────────────────────────────────
+# slowapi>=0.1.9

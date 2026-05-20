@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html, body {
+  background-color: #080c14;
+  color: #c8d8e8;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #0d1421; }
+::-webkit-scrollbar-thumb { background: #1a2744; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #00d4ff44; }
+
+/* ── Cyber panel ──────────────────────────────────────────────────────────── */
+@layer components {
+  .cyber-panel {
+    @apply bg-cyber-panel border border-cyber-border rounded-xl;
+    background: linear-gradient(135deg, #0d1421 0%, #0a1228 100%);
+  }
+
+  .cyber-panel-glow {
+    @apply cyber-panel;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.08), inset 0 1px 0 rgba(0, 212, 255, 0.1);
+  }
+
+  .cyber-button {
+    @apply px-6 py-3 rounded-lg font-semibold text-sm transition-all duration-200
+           border border-cyan-500/40 bg-cyan-500/10 text-cyan-400
+           hover:bg-cyan-500/20 hover:border-cyan-400 hover:shadow-cyber
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .cyber-button-danger {
+    @apply px-6 py-3 rounded-lg font-semibold text-sm transition-all duration-200
+           border border-red-500/40 bg-red-500/10 text-red-400
+           hover:bg-red-500/20 hover:border-red-400 hover:shadow-danger
+           disabled:opacity-40 disabled:cursor-not-allowed;
+  }
+
+  .cyber-input {
+    @apply w-full bg-cyber-bg border border-cyber-border rounded-lg px-4 py-3
+           text-cyber-text placeholder-cyber-muted text-sm
+           focus:outline-none focus:border-cyan-500/60 focus:ring-1 focus:ring-cyan-500/30
+           transition-colors duration-200;
+  }
+
+  .cyber-label {
+    @apply text-xs font-medium text-cyber-muted uppercase tracking-widest;
+  }
+
+  .cyber-badge {
+    @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold;
+  }
+
+  .scan-line {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scan-line::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #00d4ff44, transparent);
+    animation: scanLine 3s linear infinite;
+  }
+
+  @keyframes scanLine {
+    0%   { top: 0%; }
+    100% { top: 100%; }
+  }
+}
+
+/* ── Glow text ────────────────────────────────────────────────────────────── */
+.text-glow-cyan  { text-shadow: 0 0 10px rgba(0, 212, 255, 0.6); }
+.text-glow-green { text-shadow: 0 0 10px rgba(0, 255, 136, 0.6); }
+.text-glow-red   { text-shadow: 0 0 10px rgba(255, 51, 85, 0.6); }
+
+/* ── Animated underline for nav links ─────────────────────────────────────── */
+.nav-link {
+  position: relative;
+  color: #4a6080;
+  transition: color 0.2s;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 1px;
+  background: #00d4ff;
+  transition: width 0.3s ease;
+}
+.nav-link:hover, .nav-link.active {
+  color: #00d4ff;
+}
+.nav-link:hover::after, .nav-link.active::after {
+  width: 100%;
+}
+
+/* ── Progress bar ─────────────────────────────────────────────────────────── */
+.progress-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: #1a2744;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
