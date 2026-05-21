@@ -16,6 +16,7 @@ export interface PredictionResponse {
 export interface AnomalyResponse {
   is_anomaly: boolean;
   anomaly_score: number;
+  predicted_class: string;
 }
 
 export interface ApiError {

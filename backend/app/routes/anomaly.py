@@ -60,7 +60,7 @@ async def detect_anomaly(request: AnomalyRequest) -> AnomalyResponse:
         )
 
     try:
-        is_anomaly, score = anomaly_service.detect(request.features)
+        is_anomaly, score, predicted_class = anomaly_service.detect(request.features)
     except RuntimeError as exc:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE, detail=str(exc)
@@ -72,4 +72,8 @@ async def detect_anomaly(request: AnomalyRequest) -> AnomalyResponse:
             detail="Anomaly detection failed due to an internal error.",
         ) from exc
 
-    return AnomalyResponse(is_anomaly=is_anomaly, anomaly_score=score)
+    return AnomalyResponse(
+        is_anomaly=is_anomaly,
+        anomaly_score=score,
+        predicted_class=predicted_class,
+    )

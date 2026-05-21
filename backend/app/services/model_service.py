@@ -150,13 +150,7 @@ class ModelService:
         pred_int = int(pred)
 
         if self.label_encoder is not None:
-            try:
-                label = str(self.label_encoder.inverse_transform([pred_int])[0])  # type: ignore[attr-defined]
-            except Exception as exc:
-                logger.error("inverse_transform failed for pred=%s: %s", pred_int, exc)
-                # Fall back to readable name using classes_ if available
-                classes = getattr(self.label_encoder, "classes_", None)
-                label = str(classes[pred_int]) if classes is not None else str(pred_int)
+            label = str(self.label_encoder.classes_[pred_int])  # type: ignore[attr-defined]
         else:
             logger.warning("LabelEncoder is None — returning raw integer label")
             label = str(pred_int)

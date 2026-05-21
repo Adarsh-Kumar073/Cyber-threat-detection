@@ -124,12 +124,16 @@ class AnomalyResponse(BaseModel):
     is_anomaly: bool = Field(..., description="True if the flow is detected as anomalous.")
     anomaly_score: float = Field(
         ...,
-        description="IsolationForest decision score. More negative = more anomalous.",
+        description="1 - P(BENIGN). Range [0.0, 1.0]. Higher = more anomalous.",
+    )
+    predicted_class: str = Field(
+        ...,
+        description="Predicted traffic class (e.g. BENIGN, DoS, PortScan).",
     )
 
     model_config = {
         "json_schema_extra": {
-            "examples": [{"is_anomaly": True, "anomaly_score": -0.83}]
+            "examples": [{"is_anomaly": True, "anomaly_score": 0.97, "predicted_class": "DoS"}]
         }
     }
 

@@ -1,5 +1,6 @@
-import { Activity, CheckCircle, AlertOctagon } from "lucide-react";
+import { Activity, CheckCircle, AlertOctagon, Tag } from "lucide-react";
 import type { AnomalyResponse } from "@/lib/types";
+import { ATTACK_COLORS } from "@/lib/types";
 import clsx from "clsx";
 
 interface AnomalyResultProps {
@@ -7,7 +8,7 @@ interface AnomalyResultProps {
 }
 
 export default function AnomalyResult({ result }: AnomalyResultProps) {
-  const { is_anomaly, anomaly_score } = result;
+  const { is_anomaly, anomaly_score, predicted_class } = result;
 
   // Score is 1 - P(BENIGN), so 0 = normal, 1 = anomalous
   const pct       = Math.round(anomaly_score * 100);
@@ -67,7 +68,7 @@ export default function AnomalyResult({ result }: AnomalyResultProps) {
       </div>
 
       {/* Meta */}
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-3 gap-3">
         <div className="bg-black/20 rounded-lg p-3">
           <p className="cyber-label mb-1">Model</p>
           <div className="flex items-center gap-1.5">
@@ -80,6 +81,15 @@ export default function AnomalyResult({ result }: AnomalyResultProps) {
           <span className={clsx("text-sm font-bold", severityColor)}>
             {severity}
           </span>
+        </div>
+        <div className="bg-black/20 rounded-lg p-3">
+          <p className="cyber-label mb-1">Attack Class</p>
+          <div className="flex items-center gap-1.5">
+            <Tag className="w-3.5 h-3.5 text-cyan-400" />
+            <span className={clsx("text-sm font-bold", ATTACK_COLORS[predicted_class] ?? "text-white")}>
+              {predicted_class}
+            </span>
+          </div>
         </div>
       </div>
 

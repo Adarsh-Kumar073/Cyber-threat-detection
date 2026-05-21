@@ -77,7 +77,7 @@ class AnomalyService:
 
     # ── Public API ────────────────────────────────────────────────────────────
 
-    def detect(self, features: List[float]) -> Tuple[bool, float]:
+    def detect(self, features: List[float]) -> Tuple[bool, float, str]:
         """
         Determine whether a network flow is anomalous using Random Forest.
 
@@ -104,24 +104,22 @@ class AnomalyService:
 
         X: np.ndarray = preprocessing_service.normalize(features)
 
-        # Get class probabilities from Random Forest
+        # proba[i] = P(class i) ordered by rf.classes_ = [0, 1, 2, ...]
         proba: np.ndarray = self._rf_model.predict_proba(X)[0]  # type: ignore[attr-defined]
-        pred_index: int = int(np.argmax(proba))
+        pred_encoded: int = int(self._rf_model.predict(X)[0])   # type: ignore[attr-defined]
 
-        try:
-            predicted_label = str(
-                self._label_encoder.inverse_transform([pred_index])[0]  # type: ignore[attr-defined]
-            )
-        except Exception as exc:
-            logger.error("inverse_transform failed for pred=%d: %s", pred_index, exc)
-            classes = getattr(self._label_encoder, "classes_", None)
-            predicted_label = str(classes[pred_index]) if classes is not None else str(pred_index)
+        # classes_ = ['BENIGN', 'Bot', 'BruteForce', 'DoS', ...] sorted alphabetically
+        # pred_encoded is the integer index into this array
+        enc_classes = self._label_encoder.classes_              # type: ignore[attr-defined]
+        predicted_label = str(enc_classes[pred_encoded])
 
         # Anomaly score = 1 - P(BENIGN)
+        # _benign_class_index is the integer-encoded value for BENIGN (e.g. 0)
+        # rf.classes_ = [0,1,2,...] so proba[_benign_class_index] = P(BENIGN)
         if self._benign_class_index is not None:
             benign_prob = float(proba[self._benign_class_index])
         else:
-            benign_prob = float(proba[pred_index]) if predicted_label == "BENIGN" else 0.0
+            benign_prob = 1.0 if predicted_label == "BENIGN" else 0.0
 
         anomaly_score = round(1.0 - benign_prob, 4)
         is_anomaly = predicted_label != "BENIGN"
@@ -130,7 +128,7 @@ class AnomalyService:
             "Anomaly detection | predicted=%-12s  is_anomaly=%-5s  score=%.4f",
             predicted_label, is_anomaly, anomaly_score,
         )
-        return is_anomaly, anomaly_score
+        return is_anomaly, anomaly_score, predicted_label
 
 
 # Singleton – populated by ModelService during startup
