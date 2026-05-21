@@ -32,6 +32,12 @@ export default function PredictPage() {
   return (
     <div className="max-w-5xl mx-auto space-y-6 animate-fadeIn">
 
+      {/* Render free tier notice */}
+      <div className="flex items-start gap-2.5 px-4 py-3 rounded-xl border border-yellow-500/30 bg-yellow-500/5 text-xs text-yellow-300">
+        <Info className="w-4 h-4 shrink-0 mt-0.5 text-yellow-400" />
+        <span>The backend is deployed on Render's free tier — it may take <span className="font-semibold">up to 60 seconds</span> to wake up after inactivity. Please be patient on the first request.</span>
+      </div>
+
       {/* Page header */}
       <div className="flex items-center gap-3">
         <div className="p-2.5 rounded-xl bg-cyan-500/10 border border-cyan-500/20">
